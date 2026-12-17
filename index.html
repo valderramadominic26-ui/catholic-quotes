@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Catholic Site</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #saint-pic {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #eab308;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    h1 {
+      font-size: 26px;
+      max-width: 600px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #eab308;
+      color: #0f172a;
+      border: none;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #facc15;
+    }
+
+    p {
+      margin-top: 20px;
+      color: #94a3b8;
+      font-family: sans-serif;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <img id="saint-pic" src="" alt="Saint Portrait">
+  <h1 id="message">Click below for a Saint quote</h1>
+  <button onclick="changeText()">New Quote</button>
+  <p id="counter">Quotes read: 0</p>
+
+  <script>
+    const quotes = [
+      {
+        text: "Pray, hope, and don't worry. — St. Padre Pio",
+        image: "padre-pio.jpeg"
+      },
+      {
+        text: "Be who God meant you to be and you will set the world on fire. — St. Catherine of Siena",
+        image: "catherine.jpeg"
+      },
+      {
+        text: "To fall in love with God is the greatest romance. — St. Augustine",
+        image: "augustine.jpeg"
+      },
+      {
+        text: "Start by doing what's necessary; then do what's possible. — St. Francis of Assisi",
+        image: "francis.jpeg"
+      },
+      {
+        text: "Do small things with great love. — St. Mother Teresa",
+        image: "teresa.jpeg"
+      }
+    ];
+
+    let count = 0;
+    let lastIndex = -1;
+
+    function changeText() {
+      let randomNumber = Math.floor(Math.random() * quotes.length);
+
+      while (randomNumber === lastIndex) {
+        randomNumber = Math.floor(Math.random() * quotes.length);
+      }
+
+      lastIndex = randomNumber;
+      count = count + 1;
+
+      const chosenSaint = quotes[randomNumber];
+
+      document.getElementById("message").innerText = chosenSaint.text;
+
+      const picElement = document.getElementById("saint-pic");
+      picElement.src = chosenSaint.image;
+      picElement.style.display = "block";
+
+      if (count === 5) {
+        document.getElementById("counter").innerText = "Quotes read: 5 — Nice streak! 🎉";
+      } else if (count === 10) {
+        document.getElementById("counter").innerText = "Quotes read: 10 — You read every quote twice! ⭐";
+      } else {
+        document.getElementById("counter").innerText = "Quotes read: " + count;
+      }
+    }
+  </script>
+</body>
+</html>
